@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday, Surbhi!</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #F0F8FF; /* Light Sky Blue / AliceBlue */
+            overflow-x: hidden; /* Prevent horizontal scroll */
+        }
+        .container {
+            max-width: 100vw;
+            overflow-x: hidden;
+        }
+        .gradient-text {
+            background-image: linear-gradient(45deg, #FF69B4, #87CEEB); /* Pink to Sky Blue */
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .fade-in {
+            opacity: 0;
+            animation: fadeIn 1.5s forwards;
+        }
+        .slide-up {
+            opacity: 0;
+            transform: translateY(20px);
+            animation: slideUp 1s forwards;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .delay-1 { animation-delay: 0.5s; }
+        .delay-2 { animation-delay: 1s; }
+        .delay-3 { animation-delay: 1.5s; }
+        .delay-4 { animation-delay: 2s; }
+        .delay-5 { animation-delay: 2.5s; }
+
+        /* Confetti animation */
+        .confetti {
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            background-color: #FFD700; /* Gold */
+            border-radius: 50%;
+            opacity: 0;
+            animation: confetti-fall 3s forwards;
+        }
+        @keyframes confetti-fall {
+            0% { opacity: 1; transform: translateY(0) rotate(0deg); }
+            100% { opacity: 0; transform: translateY(100vh) rotate(720deg); }
+        }
+        .confetti:nth-child(2n) { background-color: #FF69B4; /* Pink */ }
+        .confetti:nth-child(3n) { background-color: #87CEEB; /* Sky Blue */ }
+        .confetti:nth-child(4n) { background-color: #FFFFFF; /* White */ }
+
+        /* Carousel specific styles */
+        .carousel-container {
+            position: relative;
+            width: 100%;
+            max-width: 600px; /* Adjust as needed for desktop */
+            margin: 0 auto;
+            overflow: hidden;
+            border-radius: 1.5rem; /* rounded-3xl */
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05); /* shadow-xl */
+        }
+        .carousel-slide {
+            display: flex;
+            transition: transform 0.5s ease-in-out;
+        }
+        .carousel-item {
+            position: relative;
+            width: 100%; /* CRUCIAL: Ensures each item takes full width of the container */
+            flex-shrink: 0; /* Prevents items from shrinking */
+        }
+        .carousel-item img {
+            width: 100%;
+            height: 300px; /* Default height for mobile */
+            object-fit: cover;
+        }
+        /* Adjust image height for larger screens */
+        @media (min-width: 768px) { /* md breakpoint */
+            .carousel-item img {
+                height: 400px;
+            }
+        }
+
+        .carousel-button {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background-color: rgba(0, 0, 0, 0.5);
+            color: white;
+            border: none;
+            padding: 0.75rem; /* Slightly smaller padding for mobile buttons */
+            cursor: pointer;
+            border-radius: 50%;
+            font-size: 1.25rem; /* Slightly smaller font size for mobile buttons */
+            z-index: 10;
+            transition: background-color 0.3s ease;
+        }
+        @media (min-width: 768px) { /* md breakpoint */
+            .carousel-button {
+                padding: 1rem;
+                font-size: 1.5rem;
+            }
+        }
+        .carousel-button:hover {
+            background-color: rgba(0, 0, 0, 0.7);
+        }
+        .carousel-button.prev {
+            left: 0.5rem; /* Closer to edge on mobile */
+        }
+        .carousel-button.next {
+            right: 0.5rem; /* Closer to edge on mobile */
+        }
+        @media (min-width: 768px) { /* md breakpoint */
+            .carousel-button.prev {
+                left: 1rem;
+            }
+            .carousel-button.next {
+                right: 1rem;
+            }
+        }
+
+        .carousel-quote {
+            position: absolute;
+            bottom: 0.5rem; /* Closer to bottom on mobile */
+            left: 0.5rem;
+            right: 0.5rem;
+            background-color: rgba(0, 0, 0, 0.6);
+            color: white;
+            padding: 0.5rem 0.75rem; /* Smaller padding for mobile quotes */
+            border-radius: 0.75rem;
+            font-size: 0.75rem; /* text-xs for mobile */
+            text-align: center;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+        @media (min-width: 768px) { /* md breakpoint */
+            .carousel-quote {
+                bottom: 1rem;
+                left: 1rem;
+                right: 1rem;
+                padding: 0.75rem 1rem;
+                font-size: 0.875rem; /* text-sm */
+            }
+        }
+        .carousel-item:hover .carousel-quote {
+            opacity: 1;
+        }
+
+        /* Quotes section styling */
+        .quote-card {
+            background-color: #FFF;
+            border: 2px solid;
+            border-radius: 1rem;
+            padding: 1.5rem;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease-in-out;
+        }
+        .quote-card:hover {
+            transform: translateY(-5px);
+        }
+        .quote-card.pink-border { border-color: #FF69B4; }
+        .quote-card.sky-blue-border { border-color: #87CEEB; }
+        .quote-card.white-border { border-color: #FFFFFF; } /* Less visible, but consistent */
+        .quote-card p {
+            font-style: italic;
+            color: #4A5568; /* text-gray-700 */
+        }
+    </style>
+</head>
+<body class="flex flex-col items-center justify-center min-h-screen text-gray-800 p-4">
+
+    <!-- Confetti Container -->
+    <div id="confetti-container" class="fixed inset-0 pointer-events-none z-50 overflow-hidden"></div>
+
+    <div class="container bg-white rounded-3xl shadow-xl p-6 md:p-10 lg:p-12 m-4 w-full max-w-4xl text-center">
+
+        <!-- Header Section -->
+        <header class="mb-8 fade-in">
+            <h1 class="text-4xl md:text-6xl font-extrabold gradient-text mb-4 rounded-xl p-2">
+                Happy Birthday, Surbhi!
+            </h1>
+            <p class="text-lg md:text-xl text-gray-600">
+                A special wish from Akash Shukla
+            </p>
+        </header>
+
+        <!-- Main Message Section -->
+        <section class="mb-8 slide-up delay-1">
+            <h2 class="text-2xl md:text-3xl font-semibold text-pink-500 mb-4">My Dearest Surbhi,</h2>
+            <p class="text-base md:text-lg leading-relaxed bg-sky-50 p-4 rounded-xl shadow-inner">
+                Wishing you the happiest birthday, my love! I'm so grateful for you and all the joy you bring into my life. Celebrating the most amazing person I know today and always.
+            </p>
+        </section>
+
+        <!-- Personal Story Section -->
+        <section class="mb-8 slide-up delay-2">
+            <h2 class="text-2xl md:text-3xl font-semibold text-sky-600 mb-4">Our Cherished Memory</h2>
+            <p class="text-base md:text-lg leading-relaxed bg-pink-50 p-4 rounded-xl shadow-inner">
+                The best memory I have with you is of us roaming around the ghats of Varanasi each day, feeling the cold breeze of Assi Ghat and seeing the Ganga Aarti at Dashashwamedh Ghat. Walking alongside the banks of River Ganga, holding hands, with a common promise of being together till eternity – that's a moment etched forever in my heart.
+            </p>
+        </section>
+
+        <!-- Gallery Section - Carousel -->
+        <section class="mb-8 slide-up delay-3">
+            <h2 class="text-2xl md:text-3xl font-semibold text-purple-600 mb-6">Moments We Cherish</h2>
+            <div class="carousel-container">
+                <div class="carousel-slide" id="carouselSlide">
+                    <!-- Image 1 -->
+                    <div class="carousel-item relative">
+                        <img src="https://i.ibb.co/Nw7GwDM/Whats-App-Image-2025-08-05-at-10-41-36-PM.jpg" alt="Surbhi and Akash Photo 1">
+                        <p class="carousel-quote">"You light up my world like no one else."</p>
+                    </div>
+                    <!-- Image 2 -->
+                    <div class="carousel-item relative">
+                        <img src="https://i.ibb.co/RpsgMLhs/Whats-App-Image-2025-08-05-at-10-42-15-PM.jpg" alt="Surbhi and Akash Photo 2">
+                        <p class="carousel-quote">"Every smile of yours is a blessing."</p>
+                    </div>
+                    <!-- Image 3 -->
+                    <div class="carousel-item relative">
+                        <img src="https://i.ibb.co/G47Byj9C/Whats-App-Image-2025-08-05-at-10-43-12-PM.jpg" alt="Surbhi and Akash Photo 3">
+                        <p class="carousel-quote">"Lost in your love, forever and always."</p>
+                    </div>
+                    <!-- Image 4 -->
+                    <div class="carousel-item relative">
+                        <img src="https://i.ibb.co/8gSJF1dc/Whats-App-Image-2025-08-05-at-10-49-51-PM.jpg" alt="Surbhi and Akash Photo 4">
+                        <p class="carousel-quote">"My favorite place is next to you."</p>
+                    </div>
+                    <!-- Image 5 -->
+                    <div class="carousel-item relative">
+                        <img src="https://i.ibb.co/k2y3WBDC/Whats-App-Image-2025-08-05-at-10-52-40-PM.jpg" alt="Surbhi and Akash Photo 5">
+                        <p class="carousel-quote">"Your smile is my sunshine."</p>
+                    </div>
+                    <!-- Image 6 -->
+                    <div class="carousel-item relative">
+                        <img src="https://i.ibb.co/MxbM4LN0/Whats-App-Image-2025-08-05-at-10-53-38-PM.jpg" alt="Surbhi and Akash Photo 6">
+                        <p class="carousel-quote">"Adventures are better with you by my side."</p>
+                    </div>
+                    <!-- Image 7 -->
+                    <div class="carousel-item relative">
+                        <img src="https://i.ibb.co/SYwxpL5/Whats-App-Image-2025-08-05-at-10-54-22-PM.jpg" alt="Surbhi and Akash Photo 7">
+                        <p class="carousel-quote">"Together, we make the perfect view."</p>
+                    </div>
+                    <!-- Image 8 -->
+                    <div class="carousel-item relative">
+                        <img src="https://i.ibb.co/zHxJC323/Whats-App-Image-2025-08-05-at-10-55-24-PM.jpg" alt="Surbhi and Akash Photo 8">
+                        <p class="carousel-quote">"Creating beautiful memories, one step at a time."</p>
+                    </div>
+                    <!-- Image 9 -->
+                    <div class="carousel-item relative">
+                        <img src="https://i.ibb.co/27Ft466f/Whats-App-Image-2025-08-05-at-10-56-15-PM.jpg" alt="Surbhi and Akash Photo 9">
+                        <p class="carousel-quote">"Every moment with you is a cherished dream."</p>
+                    </div>
+                </div>
+                <button class="carousel-button prev" onclick="moveSlide(-1)">&#10094;</button>
+                <button class="carousel-button next" onclick="moveSlide(1)">&#10095;</button>
+            </div>
+        </section>
+
+        <!-- Special Quotes Section -->
+        <section class="mb-8 slide-up delay-4">
+            <h2 class="text-2xl md:text-3xl font-semibold text-green-600 mb-6">Just For You</h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div class="quote-card pink-border">
+                    <p>"In you, I've found the love of my life and my closest, truest friend."</p>
+                </div>
+                <div class="quote-card sky-blue-border">
+                    <p>"The best love is the kind that awakens the soul and makes us reach for more, that plants a fire in our hearts and brings peace to our minds."</p>
+                </div>
+                <div class="quote-card white-border">
+                    <p>"You are my today and all of my tomorrows."</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer Section -->
+        <footer class="mt-8 slide-up delay-5">
+            <p class="text-lg md:text-xl font-semibold text-gray-600">
+                With all my love, <span class="text-pink-600">Akash Shukla</span>
+            </p>
+        </footer>
+
+    </div>
+
+    <script>
+        // Confetti animation
+        function createConfetti() {
+            const confettiContainer = document.getElementById('confetti-container');
+            const colors = ['#FFD700', '#FF69B4', '#87CEEB', '#FFFFFF']; // Gold, Pink, Sky Blue, White
+            const numConfetti = 50; // Number of confetti pieces
+
+            for (let i = 0; i < numConfetti; i++) {
+                const confetti = document.createElement('div');
+                confetti.classList.add('confetti');
+                confetti.style.left = Math.random() * 100 + 'vw';
+                confetti.style.top = Math.random() * -20 + 'vh'; // Start above viewport
+                confetti.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                confetti.style.animationDelay = Math.random() * 2 + 's'; // Random delay for staggered fall
+                confetti.style.animationDuration = (2 + Math.random() * 3) + 's'; // Random duration
+                confetti.style.transform = `rotate(${Math.random() * 360}deg)`; // Initial random rotation
+                confettiContainer.appendChild(confetti);
+
+                // Remove confetti after animation to prevent DOM bloat
+                confetti.addEventListener('animationend', () => {
+                    confetti.remove();
+                });
+            }
+        }
+
+        // Carousel functionality
+        let slideIndex = 0;
+        const carouselSlide = document.getElementById('carouselSlide');
+        const carouselItems = document.querySelectorAll('.carousel-item');
+        const totalSlides = carouselItems.length;
+
+        function showSlide(index) {
+            if (index >= totalSlides) {
+                slideIndex = 0;
+            } else if (index < 0) {
+                slideIndex = totalSlides - 1;
+            } else {
+                slideIndex = index;
+            }
+            carouselSlide.style.transform = `translateX(${-slideIndex * 100}%)`;
+        }
+
+        function moveSlide(n) {
+            showSlide(slideIndex + n);
+        }
+
+        // Initial display for carousel
+        window.onload = function() {
+            createConfetti();
+            showSlide(slideIndex); // Show the first slide
+        };
+    </script>
+</body>
+</html>
